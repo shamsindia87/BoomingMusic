@@ -138,26 +138,7 @@ class MainActivity : AbsSlidingMusicPanelActivity(), MediaController.Listener {
         val navInflater = navController.navInflater
         val navGraph = navInflater.inflate(R.navigation.graph_main)
 
-        val categoryInfo: CategoryInfo = Preferences.libraryCategories.first { it.visible }
-        if (categoryInfo.visible) {
-            val lastPage = Preferences.lastPage
-            if (!navGraph.isValidCategory(lastPage)) {
-                Preferences.lastPage = categoryInfo.category.id
-                navGraph.setStartDestination(categoryInfo.category.id)
-            } else {
-                navGraph.setStartDestination(
-                    if (Preferences.isRememberLastPage) {
-                        lastPage.let {
-                            if (it == 0) {
-                                categoryInfo.category.id
-                            } else {
-                                it
-                            }
-                        }
-                    } else categoryInfo.category.id
-                )
-            }
-        }
+        navGraph.setStartDestination(R.id.nav_home)
 
         navController.graph = navGraph
         navigationView.setupWithNavController(navController)
@@ -179,6 +160,10 @@ class MainActivity : AbsSlidingMusicPanelActivity(), MediaController.Listener {
             }
             when (destination.id) {
                 R.id.nav_home,
+                R.id.nav_search,
+                R.id.nav_library,
+                R.id.nav_settings,
+                R.id.nav_create,
                 R.id.nav_songs,
                 R.id.nav_albums,
                 R.id.nav_artists,
