@@ -404,6 +404,14 @@
 
     <!-- Home -->
     <string name="home_label">Home</string>
+    <string name="your_library_label">Your Library</string>
+    <string name="downloads_label">Downloads</string>
+    <string name="dual_green_style">Dual Green</string>
+    <string name="dual_red_style">Dual Red</string>
+    <string name="create_playlist_label">Create playlist</string>
+    <string name="all_label">All</string>
+    <string name="music_label">Music</string>
+
     <string name="shuffle_action">Shuffle</string>
     <string name="top_artists">Top artists</string>
     <string name="top_albums">Top albums</string>
