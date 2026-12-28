@@ -460,21 +460,20 @@ abstract class AbsSlidingMusicPanelActivity : AbsBaseActivity(),
     protected fun updateTabs() {
         clearNavigationViewGestures()
         navigationView.menu.clear()
-        val currentTabs: List<CategoryInfo> = Preferences.libraryCategories
-        for (tab in currentTabs) {
-            if (tab.visible) {
-                val menu = tab.category
-                navigationView.menu.add(0, menu.id, 0, menu.titleRes)
-                    .setIcon(menu.iconRes)
-            }
-        }
-        setupNavigationViewGestures()
-        if (navigationView.menu.size == 1) {
-            isInOneTabMode = true
-            navigationView.isVisible = false
-        } else {
-            isInOneTabMode = false
-        }
+        // Fixed design navigation; every library category remains
+        // reachable from the Library hub, so no feature is removed.
+        navigationView.menu.add(0, R.id.nav_home, 0, R.string.home_label)
+            .setIcon(R.drawable.icon_home)
+        navigationView.menu.add(0, R.id.nav_search, 1, R.string.search_label)
+            .setIcon(R.drawable.ic_search_24dp)
+        navigationView.menu.add(0, R.id.nav_library, 2, R.string.your_library_label)
+            .setIcon(R.drawable.ic_library_music_24dp)
+        navigationView.menu.add(0, R.id.nav_settings, 3, R.string.settings_title)
+            .setIcon(R.drawable.ic_settings_24dp)
+        navigationView.menu.add(0, R.id.nav_create, 4, R.string.create_action)
+            .setIcon(R.drawable.ic_add_24dp)
+        isInOneTabMode = false
+        navigationView.isVisible = true
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -532,11 +531,13 @@ abstract class AbsSlidingMusicPanelActivity : AbsBaseActivity(),
                     setLightStatusBar(isColorLight)
                     setLightNavigationBar(isColorLight)
                 }
-                NowPlayingScreen.FullCover -> {
+                NowPlayingScreen.FullCover,
+                NowPlayingScreen.DualRed -> {
                     setLightNavigationBar(isColorLight)
                     setLightStatusBar(false)
                 }
-                NowPlayingScreen.Gradient -> {
+                NowPlayingScreen.Gradient,
+                NowPlayingScreen.DualGreen -> {
                     val navigationbarColor = paletteColor.darkenColor
                     setLightNavigationBar(navigationbarColor.isColorLight)
                     setLightStatusBar(isColorLight)
@@ -653,8 +654,10 @@ abstract class AbsSlidingMusicPanelActivity : AbsBaseActivity(),
         nowPlayingScreen = Preferences.nowPlayingScreen
 
         val fragment: AbsPlayerFragment = when (nowPlayingScreen) {
-            NowPlayingScreen.FullCover -> FullCoverPlayerFragment()
-            NowPlayingScreen.Gradient -> GradientPlayerFragment()
+            NowPlayingScreen.FullCover,
+            NowPlayingScreen.DualRed -> FullCoverPlayerFragment()
+            NowPlayingScreen.Gradient,
+            NowPlayingScreen.DualGreen -> GradientPlayerFragment()
             NowPlayingScreen.Peek -> PeekPlayerFragment()
             NowPlayingScreen.Plain -> PlainPlayerFragment()
             NowPlayingScreen.M3 -> M3PlayerFragment()
