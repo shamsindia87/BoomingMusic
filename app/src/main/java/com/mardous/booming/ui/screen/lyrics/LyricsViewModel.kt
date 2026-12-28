@@ -297,7 +297,7 @@ class LyricsViewModel(
         val showTranslation = preferences.getBoolean(Key.SHOW_TRANSLATION, true)
         val showTransliteration = preferences.getBoolean(Key.SHOW_TRANSLITERATION, false)
         val resumeOnSeek = preferences.getBoolean(Key.RESUME_ON_SEEK, false)
-        val blurEffect = !background.isNone && preferences.getBoolean(Key.BLUR_EFFECT, false)
+        val blurEffect = !background.isNone && preferences.getBoolean(Key.BLUR_EFFECT, true)
         val shadowEffect = !background.isNone && preferences.getBoolean(Key.SHADOW_EFFECT, false)
         val fontFamily: FontFamily = if (preferences.getBoolean(Key.USE_CUSTOM_FONT, false)) {
             try {
@@ -315,9 +315,9 @@ class LyricsViewModel(
         }
         val lineSpacing = preferences.getInt(Key.LINE_SPACING, 40)
         val syncedFontSize = if (mode == LyricsViewMode.Player) {
-            preferences.getInt(Key.SYNCED_FONT_SIZE_PLAYER, 20)
+            preferences.getInt(Key.SYNCED_FONT_SIZE_PLAYER, 24)
         } else {
-            preferences.getInt(Key.SYNCED_FONT_SIZE_FULL, 24)
+            preferences.getInt(Key.SYNCED_FONT_SIZE_FULL, 28)
         }
         val unsyncedFontSize = if (mode == LyricsViewMode.Player) {
             preferences.getInt(Key.UNSYNCED_FONT_SIZE_PLAYER, 16)
