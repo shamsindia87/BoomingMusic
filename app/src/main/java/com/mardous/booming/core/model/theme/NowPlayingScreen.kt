@@ -98,6 +98,26 @@ enum class NowPlayingScreen(
         supportsCustomCornerRadius = true,
         supportsSmallImage = false
     ),
+    DualGreen(
+        R.string.dual_green_style,
+        R.drawable.np_gradient,
+        R.layout.fragment_album_cover_default,
+        buttonStyle = NowPlayingButtonStyle.Normal,
+        supportsCoverLyrics = true,
+        supportsCarouselEffect = true,
+        supportsCustomCornerRadius = true,
+        supportsSmallImage = true
+    ),
+    DualRed(
+        R.string.dual_red_style,
+        R.drawable.np_full,
+        R.layout.fragment_album_cover,
+        buttonStyle = NowPlayingButtonStyle.Normal,
+        supportsCoverLyrics = true,
+        supportsCarouselEffect = false,
+        supportsCustomCornerRadius = false,
+        supportsSmallImage = false
+    ),
     Peek(
         R.string.peek_style,
         R.drawable.np_peek,
@@ -114,7 +134,7 @@ enum class NowPlayingScreen(
             Default, Plain, Peek -> PlayerColorSchemeMode.AppTheme
             M3 -> PlayerColorSchemeMode.MaterialYou
             Expressive -> PlayerColorSchemeMode.Blur
-            FullCover, Gradient -> PlayerColorSchemeMode.VibrantColor
+            FullCover, Gradient, DualGreen, DualRed -> PlayerColorSchemeMode.VibrantColor
         }
 
     val supportedColorSchemes: PlayerColorSchemeList
@@ -128,7 +148,9 @@ enum class NowPlayingScreen(
                 PlayerColorSchemeMode.Blur
             )
             FullCover,
-            Gradient -> listOf(
+            Gradient,
+            DualGreen,
+            DualRed -> listOf(
                 PlayerColorSchemeMode.VibrantColor
             )
             Peek -> listOf(
@@ -151,7 +173,9 @@ enum class NowPlayingScreen(
     val defaultTransition: PlayerTransition
         get() = when (this) {
             FullCover,
-            Gradient -> PlayerTransition.Parallax
+            Gradient,
+            DualGreen,
+            DualRed -> PlayerTransition.Parallax
             else -> PlayerTransition.Simple
         }
 
@@ -171,7 +195,9 @@ enum class NowPlayingScreen(
                 PlayerTransition.Hinge
             )
             FullCover,
-            Gradient -> listOf(
+            Gradient,
+            DualGreen,
+            DualRed -> listOf(
                 PlayerTransition.Simple,
                 PlayerTransition.Cascading,
                 PlayerTransition.Depth,
