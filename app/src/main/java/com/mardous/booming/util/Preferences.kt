@@ -75,7 +75,7 @@ object Preferences : KoinComponent {
         return if (isBlackMode) {
             GeneralTheme.BLACK
         } else {
-            preferences.requireString(GENERAL_THEME, GeneralTheme.AUTO)
+            preferences.requireString(GENERAL_THEME, GeneralTheme.DARK)
         }
     }
 
@@ -105,7 +105,7 @@ object Preferences : KoinComponent {
         get() = preferences.getBoolean(BLACK_THEME, false)
 
     val isMaterialYouTheme: Boolean
-        get() = preferences.getBoolean(MATERIAL_YOU, hasS())
+        get() = preferences.getBoolean(MATERIAL_YOU, false)
 
     val isCustomFont: Boolean
         get() = preferences.getBoolean(USE_CUSTOM_FONT, true)
@@ -170,7 +170,7 @@ object Preferences : KoinComponent {
         set(value) = preferences.edit { putBoolean(COMPACT_ARTIST_SONG_VIEW, value) }
 
     var nowPlayingScreen: NowPlayingScreen
-        get() = preferences.enumValue(NOW_PLAYING_SCREEN, NowPlayingScreen.Default)
+        get() = preferences.enumValue(NOW_PLAYING_SCREEN, NowPlayingScreen.DualGreen)
         set(value) = preferences.edit { putString(NOW_PLAYING_SCREEN, value.name) }
 
     val extraControls: Boolean
