@@ -145,7 +145,7 @@
                 app:iconTint="#FFFFFF"
                 tools:visibility="visible" />
 
-        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/actionDualMode" style="?materialIconButtonStyle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_vertical" android:contentDescription="Dual mode" app:icon="@drawable/ic_swap_horiz_24dp" app:iconTint="#FFFFFF" /></LinearLayout>
 
     </FrameLayout>
 
