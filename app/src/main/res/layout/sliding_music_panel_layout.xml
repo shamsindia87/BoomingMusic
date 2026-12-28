@@ -55,7 +55,6 @@
         android:background="#000000"
         app:itemIconTint="@color/bottom_nav_tint"
         app:itemTextColor="@color/bottom_nav_tint"
-        app:itemActiveIndicatorColor="#2A2A2A"
-        tools:viewBindingType="com.google.android.material.navigation.NavigationBarView"/>
+                tools:viewBindingType="com.google.android.material.navigation.NavigationBarView"/>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
