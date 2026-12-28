@@ -153,6 +153,10 @@ class SearchFragment : AbsMainActivityFragment(R.layout.fragment_search),
         binding.voiceSearch.setOnClickListener(this)
         binding.clearText.setOnClickListener(this)
         binding.modeButtonGroup.addOnButtonCheckedListener(this)
+        binding.cardSongs.setOnClickListener { binding.modeButtonGroup.check(R.id.modeSongs) }
+        binding.cardAlbums.setOnClickListener { binding.modeButtonGroup.check(R.id.modeAlbums) }
+        binding.cardArtists.setOnClickListener { binding.modeButtonGroup.check(R.id.modeArtists) }
+        binding.cardPlaylists.setOnClickListener { binding.modeButtonGroup.check(R.id.modePlaylists) }
         binding.searchView.apply {
             reactionToKey(KeyEvent.KEYCODE_ENTER) {
                 hideSoftKeyboard()
