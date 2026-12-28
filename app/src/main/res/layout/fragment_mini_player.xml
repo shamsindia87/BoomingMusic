@@ -5,7 +5,11 @@
     android:layout_width="match_parent"
     android:layout_height="@dimen/mini_player_height"
     android:clickable="true"
-    android:focusable="true">
+    android:focusable="true"
+    android:background="@drawable/bg_mini_player"
+    android:layout_marginStart="8dp"
+    android:layout_marginEnd="8dp"
+    android:layout_marginBottom="8dp">
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline"
@@ -43,7 +47,7 @@
         android:singleLine="true"
         android:textAlignment="viewStart"
         android:textAppearance="?textAppearanceBody2"
-        android:textColor="?colorOnSurface"
+        android:textColor="#FFFFFF"
         android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@+id/guideline"
         app:layout_constraintStart_toEndOf="@id/image"
@@ -66,7 +70,7 @@
         android:singleLine="true"
         android:textAlignment="viewStart"
         android:textAppearance="?textAppearanceBody2"
-        android:textColor="?colorOnSurfaceVariant"
+        android:textColor="#B3B3B3"
         android:textSize="12sp"
         app:layout_constraintTop_toBottomOf="@+id/guideline"
         app:layout_constraintStart_toEndOf="@id/image"
@@ -97,7 +101,7 @@
                 android:contentDescription="@string/action_previous"
                 android:visibility="gone"
                 app:icon="@drawable/ic_previous_24dp"
-                app:iconTint="?attr/colorOnSurface"
+                app:iconTint="#FFFFFF"
                 tools:visibility="visible" />
 
             <FrameLayout
@@ -124,7 +128,7 @@
                     android:layout_gravity="center"
                     android:contentDescription="@string/action_play_pause"
                     app:iconGravity="textStart"
-                    app:iconTint="?colorOnSurface"
+                    app:iconTint="#FFFFFF"
                     tools:icon="@drawable/ic_pause_24dp" />
 
             </FrameLayout>
@@ -138,7 +142,7 @@
                 android:contentDescription="@string/action_next"
                 android:visibility="visible"
                 app:icon="@drawable/ic_next_24dp"
-                app:iconTint="?attr/colorOnSurface"
+                app:iconTint="#FFFFFF"
                 tools:visibility="visible" />
 
         </LinearLayout>
