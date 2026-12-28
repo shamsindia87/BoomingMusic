@@ -32,6 +32,7 @@ import com.mardous.booming.coil.songImage
 import com.mardous.booming.core.model.player.ProgressBarStyle
 import com.mardous.booming.core.model.player.ProgressState
 import com.mardous.booming.core.model.theme.NowPlayingButtonStyle
+import com.mardous.booming.core.model.theme.NowPlayingScreen
 import com.mardous.booming.databinding.FragmentMiniPlayerBinding
 import com.mardous.booming.extensions.isTablet
 import com.mardous.booming.extensions.launchAndRepeatWithViewLifecycle
@@ -152,6 +153,7 @@ class MiniPlayerFragment : Fragment(R.layout.fragment_mini_player),
         binding.actionNext.setOnTouchListener(SkipButtonTouchHandler(DIRECTION_NEXT, this))
         binding.actionPrevious.setOnTouchListener(SkipButtonTouchHandler(DIRECTION_PREVIOUS, this))
         binding.actionPlayPause.setOnClickListener(this)
+        binding.actionDualMode.setOnClickListener(this)
     }
 
     // Gap between the ring's active arc and its track, as inflated
@@ -219,6 +221,14 @@ class MiniPlayerFragment : Fragment(R.layout.fragment_mini_player),
     override fun onClick(view: View) {
         when (view) {
             binding.actionPlayPause -> playerViewModel.togglePlayPause()
+            binding.actionDualMode -> {
+                Preferences.nowPlayingScreen =
+                    if (Preferences.nowPlayingScreen == NowPlayingScreen.DualRed) {
+                        NowPlayingScreen.DualGreen
+                    } else {
+                        NowPlayingScreen.DualRed
+                    }
+            }
         }
     }
 
