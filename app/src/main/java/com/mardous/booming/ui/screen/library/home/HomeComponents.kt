@@ -97,29 +97,75 @@ fun HomeTopActions(
     onActionClick: (ContentType) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(16.dp)
-    ) {
-        HomeActionButton(
-            text = stringResource(R.string.top_tracks_label),
-            icon = painterResource(R.drawable.ic_trending_up_24dp),
-            onClick = { onActionClick(ContentType.TopTracks) },
-            modifier = Modifier.weight(.33f)
+    Column(modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(
+                R.string.all_label to ContentType.TopTracks,
+                R.string.music_label to ContentType.RecentSongs,
+                R.string.favorites_label to ContentType.Favorites,
+                R.string.history_label to ContentType.History
+            ).forEachIndexed { index, (label, type) ->
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = if (index == 0) Color(0xFF1ED760) else Color(0xFF2A2A2A),
+                    modifier = Modifier.clickable { onActionClick(type) }
+                ) {
+                    Text(
+                        text = stringResource(label),
+                        color = if (index == 0) Color.Black else Color.White,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+                    )
+                }
+            }
+        }
+        Box(Modifier.height(14.dp))
+        val quick = listOf(
+            Triple(R.string.favorites_label, R.drawable.ic_favorite_24dp, ContentType.Favorites),
+            Triple(R.string.top_tracks_label, R.drawable.ic_trending_up_24dp, ContentType.TopTracks),
+            Triple(R.string.last_added_label, R.drawable.ic_library_add_24dp, ContentType.RecentSongs),
+            Triple(R.string.history_label, R.drawable.ic_history_24dp, ContentType.History)
         )
-        HomeActionButton(
-            text = stringResource(R.string.last_added_label),
-            icon = painterResource(R.drawable.ic_library_add_24dp),
-            onClick = { onActionClick(ContentType.RecentSongs) },
-            modifier = Modifier.weight(.33f)
-        )
-        HomeActionButton(
-            text = stringResource(R.string.history_label),
-            icon = painterResource(R.drawable.ic_history_24dp),
-            onClick = { onActionClick(ContentType.History) },
-            modifier = Modifier.weight(.33f)
-        )
+        quick.chunked(2).forEach { rowItems ->
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.padding(bottom = 8.dp)
+            ) {
+                rowItems.forEach { (label, icon, type) ->
+                    Surface(
+                        shape = RoundedCornerShape(4.dp),
+                        color = Color(0xFF2A2A2A),
+                        modifier = Modifier.weight(1f).height(56.dp)
+                            .clickable { onActionClick(type) }
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier = Modifier.size(56.dp).background(
+                                    Brush.linearGradient(
+                                        listOf(Color(0xFF450AF5), Color(0xFF1ED760))
+                                    )
+                                )
+                            ) {
+                                Icon(
+                                    painter = painterResource(icon),
+                                    contentDescription = null,
+                                    tint = Color.White
+                                )
+                            }
+                            Text(
+                                text = stringResource(label),
+                                color = Color.White,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(horizontal = 10.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -232,7 +278,7 @@ fun SuggestionSection(
                 FilledIconButton(
                     onClick = onOpenClick,
                     colors = IconButtonDefaults.filledIconButtonColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                        containerColor = Color(0xFF181818),
                     ),
                     shape = cookieShape
                 ) {
@@ -316,7 +362,7 @@ private fun AlbumCarousel(
             onClick = { onAlbumClick(album) },
             onPlayClick = { onPlayClick(album) },
             modifier = Modifier
-                .height(if (isLandscape) 160.dp else 200.dp)
+                .height(if (isLandscape) 140.dp else 180.dp)
                 .fillMaxWidth()
                 .maskClip(MaterialTheme.shapes.medium)
         )
@@ -625,7 +671,7 @@ private fun HorizontalGridItem(
         onClick = onClick,
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+            containerColor = Color(0xFF181818)
         ),
         modifier = modifier
     ) {
